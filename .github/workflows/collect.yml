@@ -1,0 +1,30 @@
+name: collect
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * *'
+    - cron: '47 11 * * *'
+permissions:
+  contents: write
+  actions: write
+concurrency: collect
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL -o previous.json "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/data/deals.json" || true
+      - run: node collect.mjs out
+      # Одна запись без истории: иначе репозиторий рос бы на мегабайты в день.
+      - run: |
+          mkdir site && cp out/deals.json site/ && cd site
+          git init -q -b data
+          git config user.name github-actions && git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add . && git commit -qm "Prices $(date -u +%F)"
+          git push -q --force "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" data
+      # GitHub выключает расписание в репозитории без правок через 60 дней.
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/collect.yml/enable"
+        continue-on-error: true

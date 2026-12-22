@@ -26,7 +26,9 @@ await Promise.all(FILES.map(async (file) => {
 }))
 if (Object.keys(files).length === 0) throw new Error('Ни одна сеть не ответила')
 const deals = combine(Object.fromEntries(FILES.filter((f) => files[f]).map((f) => [f, files[f]])), today, new Date().toISOString())
-if (failed.length && existsSync('previous.json')) carryOver(JSON.parse(readFileSync('previous.json', 'utf8')), deals, failed)
+if (failed.length && existsSync('previous.json')) {
+  try { carryOver(JSON.parse(readFileSync('previous.json', 'utf8')), deals, failed) } catch (error) { console.log(`::warning::прошлая сборка: ${error.message}`) }
+}
 writeFileSync(`${out}/deals.json`, JSON.stringify(deals))
 for (const f of FILES) console.log(f, files[f]?.goods.length ?? 'нет', deals.days[f] ?? '')
 console.log('товаров', deals.items.length)
