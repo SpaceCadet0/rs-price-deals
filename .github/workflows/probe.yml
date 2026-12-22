@@ -1,0 +1,15 @@
+name: probe
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          jq -r 'to_entries[]|"\(.key) \(.value)"' sources.json | while read -r name url; do
+            curl -sSL --compressed -m 120 -o "$name.csv" -w "$name %{http_code} %{size_download} %{time_total}s\n" "$url" || echo "$name FAILED"
+            head -c 90 "$name.csv" 2>/dev/null; echo
+          done

@@ -1,0 +1,10 @@
+{
+  "maxi": "https://tsmdelhaizeserbia.delhaize.rs/PublicDoc/cene_proizvoda_Delhaize.csv",
+  "idea": "https://ideacenovnici.blob.core.windows.net/cenovnici/drzavni/cene_proizvoda_ideamarketi.csv",
+  "lidl": "https://www.lidl.rs/explore/assets/webPriceData/rs/cene_proizvoda_Lidl.csv",
+  "univerexport": "https://ucloud.univerexport.rs/opendata/univer.csv",
+  "gomex": "https://aswcene.gomex.rs/upload/cene_proizvoda_gomex.csv",
+  "vero": "https://lpfr.blob.core.windows.net/cene/cene_proizvoda_Veropoulos%20d.o.o..csv?sv=2025-07-05&spr=https&st=2026-10-19T09%3A30%3A45Z&se=2040-12-31T10%3A30%3A00Z&sr=b&sp=r&sig=smS9O9ae7%2FJOI7dFKORgN4mSm34ZnMKhl9yeQ%2FaMji8%3D&rscc=no-cache",
+  "plus": "https://pluscashandcarry.rs/preuzmi-cenovnik-beograd/",
+  "dm": "https://www.dm.rs/prikaz-cena-dm"
+}
